@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ส่งหลักฐานการใช้จ่ายและใบเสร็จรับเงิน</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+        :root {
+            --primary-color: #133ba2; 
+            --secondary-color: #a7b6dc; 
+            --accent-color: #b08d2b; 
+            --bg-color: #f4f7fa; 
+            --panel-bg: #fff; 
+            --input-bg-color: #f0f4f8;
+            --text-color: #333;
+            --button-text-color: #fff;
+            --required-color: #de350b;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px; 
+            padding: 28px 24px 24px 24px;
+            background-color: var(--panel-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(19, 59, 162, 0.06); 
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-top: 8px; 
+            margin-bottom: 24px; 
+            color: var(--primary-color);
+        }
+
+        .header h1 {
+            font-size: 1.35rem; 
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .header h1 i {
+            font-size: 0.95rem; 
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .header p {
+            color: #777;
+            font-size: 0.8rem; 
+            margin-top: 6px;
+        }
+
+        .section-divider {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+            background-color: var(--primary-color);
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin: 20px 0 12px 0;
+        }
+
+        .section-desc {
+            font-size: 0.75rem;
+            color: #555;
+            margin-top: 4px;
+            margin-bottom: 12px;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .form-group {
+            margin-bottom: 12px; 
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 4px;
+            display: block;
+            font-size: 0.82rem; 
+            line-height: 1.3;
+        }
+
+        .form-label .required {
+            color: var(--required-color);
+            margin-left: 2px;
+        }
+
+        .form-control, .form-select, .form-textarea {
+            width: 100%;
+            padding: 8px 12px; 
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.82rem; 
+            background-color: var(--input-bg-color);
+            transition: all 0.25s ease;
+            box-sizing: border-box;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-control:hover, .form-select:hover, .form-textarea:hover {
+            border-color: var(--secondary-color);
+            background-color: #fbfdff;
+        }
+
+        .form-control:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--primary-color);
+            background-color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(19, 59, 162, 0.06);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-group .form-group {
+            flex: 1;
+            margin-bottom: 12px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 4px 0;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: #333;
+            cursor: pointer;
+            line-height: 1.4;
+            background-color: #fff8eb;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ffe6cc;
+        }
+
+        .checkbox-label input {
+            margin-top: 2px;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 55px; 
+        }
+
+        .custom-file-upload {
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 10px;
+            text-align: center;
+            background-color: var(--input-bg-color);
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.78rem; 
+        }
+
+        .custom-file-upload:hover {
+            border-color: var(--primary-color);
+            background-color: #fff;
+            color: var(--primary-color);
+            box-shadow: 0 2px 6px rgba(19, 59, 162, 0.05);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary-color);
+            color: var(--button-text-color);
+            border: none;
+            border-radius: 6px;
+            font-size: 0.88rem; 
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin-top: 18px;
+            font-family: inherit;
+        }
+
+        .btn-submit:hover {
+            background-color: #0d297a;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(13, 41, 122, 0.15);
+        }
+
+        .recent-section {
+            margin-top: 24px;
+            border-top: 2px solid #edf2f7;
+            padding-top: 12px;
+        }
+
+        .recent-header {
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+        }
+        
+        .btn-refresh {
+            background: none;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 2px 5px;
+            font-size: 0.7rem;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .recent-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.78rem;
+        }
+        
+        .recent-item {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+        }
+        
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2px;
+        }
+
+        .recent-message {
+            color: #94a3b8;
+            text-align: center;
+            font-style: italic;
+            font-size: 0.78rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>
+            <i><i class="fa fa-receipt"></i></i>
+            <span>ส่งหลักฐานการใช้จ่ายและใบเสร็จรับเงิน</span>
+        </h1>
+        <p>สำหรับส่งหลักฐานการซื้อของและใบเสร็จรับเงิน หลังจากได้รับการอนุมัติให้ซื้อของแล้ว</p>
+    </div>
+
+    <form id="receiptForm">
+        <div class="form-group">
+            <label class="form-label" for="projectName">ชื่อโครงการตามเอกสาร<span class="required">*</span></label>
+            <input type="text" id="projectName" name="projectName" class="form-control" placeholder="เช่น โครงการแรกสัมพันธ์ ประจำปีการศึกษา 2569" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="projectEmail">อีเมลล์โครงการ<span class="required">*</span></label>
+            <input type="email" id="projectEmail" name="projectEmail" class="form-control" placeholder="example@gmail.com" required>
+        </div>
+
+        <div class="input-group">
+            <div class="form-group">
+                <label class="form-label" for="studentId">รหัสนิสิต<span class="required">*</span></label>
+                <input type="text" id="studentId" name="studentId" class="form-control" placeholder="69xxxxxxxx" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="requesterName">สังกัดฝ่าย<span class="required">*</span></label>
+                <input type="text" id="requesterName" name="requesterName" class="form-control" placeholder="เช่น ฝ่ายทะเบียนและบัตร" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="buyerName">ชื่อ - นามสกุลผู้ซื้อ<span class="required">*</span></label>
+            <input type="text" id="buyerName" name="buyerName" class="form-control" placeholder="เช่น นางสาวสดใส ชื่นใจ" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="refundType">ต้องการรับเงินเบิกคืนในรูปแบบ<span class="required">*</span></label>
+            <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="refundType" value="เงินสด" checked required> เงินสด</label>
+                <label class="radio-label"><input type="radio" name="refundType" value="เงินโอนผ่านบัญชีธนาคาร"> เงินโอนผ่านบัญชีธนาคาร</label>
+                <label class="radio-label"><input type="radio" name="refundType" value="เหรัญญิกสำรองจ่าย"> เหรัญญิกสำรองจ่าย</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="itemsList">รายการของที่ซื้อจริง (ระบุให้ตรงกับใบเสร็จ) และจำนวนที่ซื้อจริงพร้อมราคา<span class="required">*</span></label>
+            <textarea id="itemsList" name="itemsList" class="form-textarea" placeholder="กระดาษ A4 Double A ( 1 รีม รีมละ 200 บาท = 200 บาท)" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="amount">ราคารวมสุทธิหลังหักส่วนลดและรวมภาษีแล้ว (฿)<span class="required">*</span></label>
+            <input type="number" id="amount" name="amount" class="form-control" placeholder="0.00" step="0.01" required>
+        </div>
+
+        <div class="input-group">
+            <div class="form-group">
+                <label class="form-label" for="date">วันที่ซื้อจริง<span class="required">*</span></label>
+                <input type="date" id="date" name="date" class="form-control" required>
+            </div>
+        </div>
+
+       
+        <div class="form-group">
+            <label class="form-label">อัปโหลดรูปภาพ "ใบเสร็จตัวจริง" หรือ "ใบกำกับภาษีตัวจริง"<span class="required">*</span></label>
+            <div class="section-desc">ตั้งชื่อไฟล์: ชื่อฝ่าย (ชื่อสินค้า) เช่น เหรัญญิก (น้ำดื่มสิงห์, เทปกาว)</div>
+            <label for="billUpload" class="custom-file-upload">
+                <i class="fa fa-file-image"></i> <span>เลือกรูปบิล/ใบเสร็จ</span>
+            </label>
+            <input type="file" id="billUpload" accept="image/*,application/pdf" required>
+        </div>
+
+        <div class="input-group">
+            <div class="form-group">
+                <label class="form-label" for="transferDate">วันที่โอนจ่าย<span class="required">*</span></label>
+                <input type="date" id="transferDate" name="transferDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="transferTime">เวลาที่โอนจ่าย<span class="required">*</span></label>
+                <input type="time" id="transferTime" name="transferTime" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 8px;">
+            <label class="form-label">อัปโหลด "สลิปโอนเงิน" หรือหลักฐานการจ่าย<span class="required">*</span></label>
+            <div class="section-desc">ตั้งชื่อไฟล์: ชื่อฝ่าย (จำนวนเงิน) เช่น เหรัญญิก (100 บาท) *หากสำรองจ่ายให้ทักมาขอใบเสร็จ</div>
+            <label for="paymentProof" class="custom-file-upload">
+                <i class="fa fa-cloud-upload-alt"></i> <span>เลือกรูปสลิปโอนเงิน</span>
+            </label>
+            <input type="file" id="paymentProof" accept="image/*,application/pdf" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">อัปโหลด "QR Code" ของบัญชีธนาคารตนเอง<span class="required">*</span></label>
+            <div class="section-desc">ตั้งชื่อไฟล์: ชื่อฝ่าย_ชื่อเล่น (จำนวนเงิน) เพื่อรับเงินคืน และชื่อบัญชีต้องตรงกับสลิปด้านบน</div>
+            <label for="qrUpload" class="custom-file-upload">
+                <i class="fa fa-qrcode"></i> <span>เลือกรูป QR Code บัญชี</span>
+            </label>
+            <input type="file" id="qrUpload" accept="image/*,application/pdf" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="note">หมายเหตุ</label>
+            <textarea id="note" name="note" class="form-textarea" placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"></textarea>
+        </div>
+
+        <div class="form-group" style="margin-top: 16px;">
+            <label class="checkbox-label">
+                <input type="checkbox" id="confirmMoneyPlan" name="confirmMoneyPlan" required>
+                <span>ข้าพเจ้าขอยืนยันว่ารายการและใบเสร็จทั้งหมดเป็นรายการจริงที่ได้ดำเนินการตามที่ได้รับอนุมัติ และอยู่ภายใต้ Money Plan ของโครงการ <span class="required">*</span></span>
+            </label>
+        </div>
+
+        <button type="submit" class="btn-submit">
+            <i class="fa fa-check-circle"></i> <span>บันทึกข้อมูล</span>
+        </button>
+    </form>
+
+    <div class="recent-section">
+        <div class="recent-header">
+            <span>รายการล่าสุด</span>
+            <button type="button" class="btn-refresh" id="refreshRecent"><i class="fa fa-sync-alt"></i></button>
+        </div>
+        <p class="recent-message" id="recentMessage">ยังไม่มีรายการ เริ่มบันทึกบิลแรกของคุณ!</p>
+        <ul class="recent-list" id="recentList"></ul>
+    </div>
+</div>
+
+<script>
+    // ⚠️ นำ URL ของ Google Apps Script ที่ Deploy แล้วมาวางที่นี่
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyScwOM8gaNrL4FAgrvpUst9Teq_RLOSuivFY39v55dkzbRTfqULoWVRBUj5_jvDgRg/exec'; 
+
+    const form = document.getElementById('receiptForm');
+    const refreshBtn = document.getElementById('refreshRecent');
+    const recentList = document.getElementById('recentList');
+    const recentMessage = document.getElementById('recentMessage');
+
+    if(SCRIPT_URL !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+        fetchRecentRecords();
+    }
+
+    form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    if(SCRIPT_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+        alert('กรุณาใส่ URL ของ Google Apps Script ในโค้ดก่อนใช้งานครับ!');
+        return;
+    }
+
+    const btnSubmit = form.querySelector('.btn-submit');
+    btnSubmit.disabled = true;
+    btnSubmit.innerHTML = '<i class="fa fa-spinner fa-spin"></i> กำลังบีบอัดรูปภาพและนำส่งระบบ...';
+
+    // 🌟 ฟังก์ชันพิเศษ: บีบอัดภาพอัตโนมัติก่อนอัปโหลดเพื่อความรวดเร็ว
+    const compressAndToBase64 = file => new Promise((resolve, reject) => {
+        // ถ้าเป็นไฟล์ PDF ไม่ต้องบีบอัด ให้ส่งตรงได้เลย
+        if (file.type === "application/pdf") {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = error => reject(error);
+            return;
+        }
+
+        // ถ้าเป็นไฟล์รูปภาพ (JPEG/PNG) ให้ทำกระบวนการบีบอัดขนาด
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = event => {
+            const img = new Image();
+            img.src = event.target.result;
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                let width = img.width;
+                let height = img.height;
+
+                // กำหนดขนาดด้านที่ยาวที่สุดไม่เกิน 1500px (ชัดเจนพอสำหรับอ่านเอกสารบิล)
+                const MAX_WIDTH = 1500;
+                const MAX_HEIGHT = 1500;
+
+                if (width > height) {
+                    if (width > MAX_WIDTH) {
+                        height *= MAX_WIDTH / width;
+                        width = MAX_WIDTH;
+                    }
+                } else {
+                    if (height > MAX_HEIGHT) {
+                        width *= MAX_HEIGHT / height;
+                        height = MAX_HEIGHT;
+                    }
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+
+                // บีบอัดคุณภาพไฟล์ภาพลงเหลือ 75% (ลดขนาดไฟล์ได้มหาศาล แต่ตาเปล่ายังเห็นชัดเจน)
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+                resolve(dataUrl);
+            };
+        };
+        reader.onerror = error => reject(error);
+    });
+
+    const data = {
+        projectName: document.getElementById('projectName').value,
+        projectEmail: document.getElementById('projectEmail').value,
+        studentId: document.getElementById('studentId').value,
+        requesterName: document.getElementById('requesterName').value,
+        buyerName: document.getElementById('buyerName').value,
+        refundType = form.querySelector('input[name="refundType"]:checked').value,
+        itemsList: document.getElementById('itemsList').value,
+        amount: document.getElementById('amount').value,
+        date: document.getElementById('date').value,
+        billType: document.getElementById('billType').value,
+        transferDate: document.getElementById('transferDate').value,
+        transferTime: document.getElementById('transferTime').value,
+        note: document.getElementById('note').value,
+        timestamp: new Date().toISOString()
+    };
+
+    try {
+        // คอยคิวบีบอัดรูปภาพทีละชิ้น และสลับเป็นข้อมูลส่งแบบเร็วขึ้น
+        const billFileInput = document.getElementById('billUpload').files[0];
+        if (billFileInput) {
+            data.billFile = await compressAndToBase64(billFileInput);
+            data.billFileName = `บิล_${data.requesterName}_${data.buyerName}_${billFileInput.name.split('.').slice(0, -1).join('.')}.jpg`;
+        }
+
+        const paymentFileInput = document.getElementById('paymentProof').files[0];
+        if (paymentFileInput) {
+            data.paymentFile = await compressAndToBase64(paymentFileInput);
+            data.paymentFileName = `สลิป_${data.requesterName}_${data.buyerName}_${paymentFileInput.name.split('.').slice(0, -1).join('.')}.jpg`;
+        }
+
+        const qrFileInput = document.getElementById('qrUpload').files[0];
+        if (qrFileInput) {
+            data.qrFile = await compressAndToBase64(qrFileInput);
+            data.qrFileName = `QR_${data.requesterName}_${data.buyerName}_${qrFileInput.name.split('.').slice(0, -1).join('.')}.jpg`;
+        }
+
+        // ส่งข้อมูลแบบที่ถูกย่อขนาดขนาดไฟล์แล้วไปยัง Google Apps Script
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+        .then(() => {
+            alert('บันทึกข้อมูลและอัปโหลดรูปภาพเรียบร้อยแล้วครับ!');
+            form.reset();
+            if(typeof fetchRecentRecords === "function") fetchRecentRecords();
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('เกิดข้อผิดพลาดในการส่งข้อมูล');
+        })
+        .finally(() => {
+            btnSubmit.disabled = false;
+            btnSubmit.innerHTML = '<i class="fa fa-check-circle"></i> บันทึกข้อมูล';
+        });
+
+    } catch (err) {
+        console.error(err);
+        alert('เกิดข้อผิดพลาดในระบบบีบอัดรูปภาพ');
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = '<i class="fa fa-check-circle"></i> บันทึกข้อมูล';
+    }
+});
+
+    refreshBtn.addEventListener('click', fetchRecentRecords);
+
+    function fetchRecentRecords() {
+        if(SCRIPT_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') return;
+        
+        recentList.innerHTML = '';
+        recentMessage.textContent = 'กำลังโหลดข้อมูลล่าสุด...';
+        recentMessage.style.display = 'block';
+
+        fetch(SCRIPT_URL)
+        .then(response => response.json())
+        .then(records => {
+            if (!records || records.length === 0) {
+                recentMessage.textContent = 'ยังไม่มีรายการ เริ่มบันทึกบิลแรกของคุณ!';
+            } else {
+                recentMessage.style.display = 'none';
+                const recent5 = records.slice(-5).reverse();
+                
+                recent5.forEach(record => {
+                    const li = document.createElement('li');
+                    li.className = 'recent-item';
+                    
+                    let dateString = record.date || '-';
+                    if(record.timestamp) {
+                        const d = new Date(record.timestamp);
+                        dateString = d.toLocaleDateString('th-TH') + ' ' + d.toLocaleTimeString('th-TH', {hour: '2-digit', minute:'2-digit'});
+                    }
+
+                    li.innerHTML = `
+                        <div class="item-row">
+                            <span class="item-value" style="font-size:0.7rem; color:#94a3b8;">${dateString}</span>
+                            <span class="item-label" style="color:var(--primary-color); font-weight:bold; font-size:0.75rem;">${record.billType || ''} (${record.refundType || ''})</span>
+                        </div>
+                        <div class="item-row">
+                            <span class="item-value" style="font-weight:600; font-size:0.8rem;">${record.projectName || ''}</span>
+                        </div>
+                        <div class="item-row" style="margin-top: 2px; font-size:0.75rem;">
+                            <span class="item-value">ผู้ซื้อ: ${record.buyerName || '-'} (${record.requesterName || '-'})</span>
+                            <span class="item-value" style="font-weight: 700; color: #10b981;">฿${parseFloat(record.amount || 0).toLocaleString('th-TH', {minimumFractionDigits: 2})}</span>
+                        </div>
+                    `;
+                    recentList.appendChild(li);
+                });
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            recentMessage.textContent = 'ไม่สามารถดึงข้อมูลล่าสุดได้ (ระบบอาจส่งแบบ no-cors)';
+        });
+    }
+</script>
+
+</body>
+</html>
